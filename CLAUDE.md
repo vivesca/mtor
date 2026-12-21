@@ -31,7 +31,7 @@ mtor/cli.py    mtor/worker/workflow.py      mtor/worker/translocase.py   ~/germl
 - **Never delete existing functions** to replace with simpler versions. Add alongside. Specs are additive unless they explicitly say "replace" or "remove".
 - **Execute the spec, not adjacent work.** Only touch files listed in the spec. Everything else is wasted work.
 - **Read the original file fully** before rewriting. Don't guess at what exists.
-- **After changes, ALWAYS commit:** `git add <files> && git commit -m 'ribosome: <what changed>'`. Uncommitted work is invisible work.
+- **After verification, commit only task files.** For new files, run `git add -N -- <new-files>` separately first. Then run `git commit --only -m 'ribosome: <what changed>' -- <task-files>` on the task branch. Leave unrelated staged changes intact.
 - **Verify before claiming done:** run tests, import modules, read back files.
 - **Spec status flow** — `ready` → `dispatched` → `done`/`failed`. `update_spec_status()` handles transitions.
 - **Worktrees** — translocase creates per-task worktrees from main. Commits land on `ribosome-*` branches, pushed to origin for review. Never commit to main directly.
